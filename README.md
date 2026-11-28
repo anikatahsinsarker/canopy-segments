@@ -32,22 +32,48 @@ Commit and push all work, then run `python tools/package_submission.py` and subm
 
 ### Number of Clusters
 
-Chosen k:
+Chosen k: 5
 
-Justification (elbow method, silhouette score, and the meaning of the groups):
+Justification (elbow method, silhouette score, and the meaning of the groups): 
+
+Average distance to center decreased from 0.3151 at k = 4 to 0.2572 at k = 5, then improved only slightly to 0.2501 at k = 6 and 0.2449 at k = 7. This supports an elbow at k = 5. The silhouette score also peaked at k = 5 (0.5052), compared with 0.4445, 0.4311, and 0.3818 for k = 4, 6, and 7 respectively.
+
+The five groups distinguish customers by return behavior, discount use, purchasing frequency and value, inactivity, and tenure.
+ 
 
 ### Cluster Descriptions
 
 | Cluster | Customers | Description | Proposed name |
 |---|---|---|---|
-| | | | |
+| 0|299 |Average 5.94 orders per year at $69.88 per order, purchases across 1.05 categories, and the highest return rate (25%). |High-return shoppers|
+| 1 | 348 | Average 8.93 orders per year at $34.89 per order; 75% of orders use discounts, and purchases span 4.05 categories. | Discount-focused shoppers |
+| 2 | 300 | Highest purchasing frequency (13.92 orders per year), highest average order value ($96.78), broadest category coverage (6.06), and a low return rate (4%). | Frequent high-value shoppers |
+| 3 | 298 | Average only 2.02 orders per year and 307.76 days since the last order, despite 38.80 months of tenure. | Inactive established customers |
+| 4 | 255 | Shortest average tenure (3.41 months), with 15.99 days since the last order and a 5% return rate. | New customers |
+
+
 
 ### Surrogate Tree
 
-Chosen depth:
+Chosen depth: 4
 
 Justification (agreement with the clusters and readability of the rules):
+Depth 4 increased agreement with k-means from 82.2% to 98.33%, reducing mismatches from 267 to 25 customers. Although the number of leaves increased from 8 to 13, the added tenure checks help separate new customers from established customers, making the extra complexity useful and understandable.
+
+
 
 ### Tree Rules Compared with the Profiles
 
 Which features does the tree use to separate the clusters? Do the rules agree with the cluster averages? Where does the tree disagree with the clusters, and which customers are those?
+
+The depth-4 tree uses discount_share, days_since_last_order,
+return_rate, tenure_months, avg_order_value, and orders_per_year. It does not use categories_purchased.
+
+The rules broadly agree with the profiles: high discount use identifies discount-focused shoppers, long periods since the last order identify inactive customers, higher return rates distinguish high-return customers, and short tenure helps identify new customers.
+
+The tree disagrees with k-means for 25 customers. Of the 10 disagreements in cluster 0, six customers with return rates of 0.09–0.11 are predicted as cluster 2, three with tenure of 1–4 months as cluster 4, and C11159, with 148 days since the last order, as cluster 3.
+
+All 12 misclassified cluster-1 customers are predicted as cluster 2. Their discount shares of 0.33–0.56 place them on the tree’s lower-discount branch.
+
+Cluster-4 customers C10608 and C10779 are predicted as cluster 2, while C11494 is predicted as cluster 0. Their tenures of 23, 14, and 15 months exceed cluster 4’s average of 3.41 months. All customers in k-means clusters 2 and 3 receive matching tree predictions.
+
