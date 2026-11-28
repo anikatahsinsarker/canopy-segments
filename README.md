@@ -36,7 +36,7 @@ Chosen k: 5
 
 Justification (elbow method, silhouette score, and the meaning of the groups): 
 
-Average distance to center decreased from 0.3151 at k = 4 to 0.2572 at k = 5, then improved only slightly to 0.2501 at k = 6 and 0.2449 at k = 7. This supports an elbow at k = 5. The silhouette score also peaked at k = 5 (0.5052), compared with 0.4445, 0.4311, and .3818 for k = 4, 6, and 7 respectively.
+Average distance to center decreased from 0.3151 at k = 4 to 0.2572 at k = 5, then improved only slightly to 0.2501 at k = 6 and 0.2449 at k = 7. This supports an elbow at k = 5. The silhouette score also peaked at k = 5 (0.5052), compared with 0.4445, 0.4311, and 0.3818 for k = 4, 6, and 7 respectively.
 
 The five groups distinguish customers by return behavior, discount use, purchasing frequency and value, inactivity, and tenure.
  
@@ -58,11 +58,8 @@ The five groups distinguish customers by return behavior, discount use, purchasi
 Chosen depth: 4
 
 Justification (agreement with the clusters and readability of the rules):
-Depth 3 agreed with k-means for 82.2% of customers and had 8 leaves.
-Depth 4 increased agreement to 98.33% and had 13 leaves.
-Mismatches decreased from 267 to 25 customers.
+Depth 4 increased agreement with k-means from 82.2% to 98.33%, reducing mismatches from 267 to 25 customers. Although the number of leaves increased from 8 to 13, the added tenure checks help separate new customers from established customers, making the extra complexity useful and understandable.
 
-Depth 4 increases the number of rules from 8 to 13, but improves agreement from 82.2% to 98.33%. The added tenure checks help separate new customers from established customers, making the extra complexity useful and understandable.
 
 
 ### Tree Rules Compared with the Profiles
